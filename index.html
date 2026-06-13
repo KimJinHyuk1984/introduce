@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>김진혁 — Educator / Builder / Hacker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+<style>
+  :root {
+    --bg: #0A0A0F;
+    --bg-2: #12121A;
+    --ink: #EAEAF0;
+    --ink-dim: #8A8A9A;
+    --cyan: #00F0FF;
+    --magenta: #FF0080;
+    --lime: #CCFF00;
+    --violet: #7B2FFF;
+    --line: rgba(255,255,255,0.08);
+    --display: 'Space Grotesk', 'Pretendard Variable', sans-serif;
+    --body: 'Inter', 'Pretendard Variable', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+    --ko: 'Pretendard Variable', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Animated grid background */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    z-index: 0;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  /* Cursor glow */
+  .cursor-glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0,240,255,0.15) 0%, transparent 60%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s;
+    mix-blend-mode: screen;
+  }
+
+  /* Noise overlay */
+  .noise {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  main { position: relative; z-index: 3; }
+
+  /* ── NAV ─────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    background: rgba(10, 10, 15, 0.6);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+  }
+  nav .logo::before { content: '◢ '; color: var(--magenta); }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+  }
+  nav a {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--ink-dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--cyan); }
+
+  /* ── HERO ────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    padding: 140px 40px 80px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .hero-left .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--lime);
+    border-radius: 100px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--lime);
+    margin-bottom: 32px;
+    text-transform: uppercase;
+  }
+  .badge .dot {
+    width: 6px; height: 6px;
+    background: var(--lime);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--lime);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(56px, 8vw, 120px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  .hero h1 .ko {
+    font-family: var(--ko);
+    display: block;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--magenta) 50%, var(--violet) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero h1 .en {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink);
+    font-size: 0.45em;
+    margin-top: 12px;
+    letter-spacing: 0;
+  }
+  .hero h1 .en em {
+    color: var(--lime);
+    font-style: italic;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--ink-dim);
+    margin-bottom: 32px;
+    max-width: 480px;
+    line-height: 1.7;
+  }
+  .hero-tag span { color: var(--cyan); }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+  .hero-meta div span {
+    display: block;
+    color: var(--ink);
+    font-size: 13px;
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Hero right — glyph canvas */
+  .hero-right {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 560px;
+    justify-self: end;
+    width: 100%;
+  }
+  .glyph-stage {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--line);
+    background: radial-gradient(circle at 30% 30%, rgba(123, 47, 255, 0.15), transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(0, 240, 255, 0.12), transparent 50%);
+    overflow: hidden;
+  }
+  .glyph-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .glyph-stage .corner {
+    position: absolute;
+    width: 16px; height: 16px;
+    border: 1px solid var(--cyan);
+  }
+  .glyph-stage .corner.tl { top: 12px; left: 12px; border-right: 0; border-bottom: 0; }
+  .glyph-stage .corner.tr { top: 12px; right: 12px; border-left: 0; border-bottom: 0; }
+  .glyph-stage .corner.bl { bottom: 12px; left: 12px; border-right: 0; border-top: 0; }
+  .glyph-stage .corner.br { bottom: 12px; right: 12px; border-left: 0; border-top: 0; }
+
+  .glyph-label {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    z-index: 2;
+  }
+  .glyph-label b {
+    color: var(--lime);
+    font-weight: 500;
+  }
+
+  .floating-glyph {
+    position: absolute;
+    font-family: var(--ko);
+    font-weight: 600;
+    color: var(--cyan);
+    opacity: 0;
+    pointer-events: none;
+    text-shadow: 0 0 20px currentColor;
+    animation: float-glyph 6s ease-out infinite;
+  }
+  @keyframes float-glyph {
+    0% { opacity: 0; transform: translateY(20px) scale(0.8); }
+    20% { opacity: 1; }
+    80% { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(-40px) scale(1.2); }
+  }
+
+  .big-glyph {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--ko);
+    font-size: clamp(140px, 22vw, 280px);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--cyan), var(--magenta));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: opacity 0.5s;
+  }
+
+  /* ── STATS BAR ───────────────────────── */
+  .stats {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1400px;
+    margin: 60px auto 0;
+    gap: 40px;
+  }
+  .stat .num {
+    font-family: var(--display);
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .stat .num em {
+    color: var(--magenta);
+    font-style: normal;
+  }
+  .stat .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .stat .sub {
+    font-family: var(--ko);
+    font-size: 13px;
+    color: var(--ink-dim);
+    margin-top: 4px;
+  }
+
+  /* ── SECTION COMMON ──────────────────── */
+  section {
+    padding: 120px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--cyan);
+  }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 60px;
+  }
+  .section-title .ko { font-family: var(--ko); }
+  .section-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--lime);
+  }
+
+  /* ── ABOUT ───────────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text p {
+    font-family: var(--ko);
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .about-text p strong {
+    color: var(--cyan);
+    font-weight: 600;
+  }
+  .about-text p mark {
+    background: linear-gradient(180deg, transparent 60%, rgba(255, 0, 128, 0.3) 60%);
+    color: var(--ink);
+    padding: 0 2px;
+  }
+
+  .id-card {
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--bg-2), transparent);
+    padding: 32px;
+    font-family: var(--mono);
+    font-size: 13px;
+    position: sticky;
+    top: 100px;
+  }
+  .id-card .id-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--ink-dim);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .id-card .id-header span:last-child { color: var(--lime); }
+  .id-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13px;
+  }
+  .id-row:last-of-type { border-bottom: 0; }
+  .id-row .k {
+    color: var(--ink-dim);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-top: 2px;
+  }
+  .id-row .v {
+    color: var(--ink);
+    font-family: var(--ko);
+    font-size: 14px;
+  }
+  .id-row .v.mono { font-family: var(--mono); font-size: 13px; }
+  .id-row .v .accent { color: var(--cyan); }
+
+  /* ── STACK ───────────────────────────── */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .stack-cell {
+    padding: 28px 24px;
+    background: var(--bg);
+    transition: all 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .stack-cell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0, 240, 255, 0.15), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .stack-cell:hover { background: var(--bg-2); }
+  .stack-cell:hover::before { opacity: 1; }
+  .stack-cell .cat {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .stack-cell .name {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    position: relative;
+  }
+  .stack-cell.featured .name {
+    color: var(--cyan);
+  }
+  .stack-cell.featured .cat {
+    color: var(--magenta);
+  }
+
+  /* ── PROJECTS / TIMELINE ─────────────── */
+  .timeline {
+    display: grid;
+    gap: 0;
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr;
+    gap: 40px;
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+    position: relative;
+    transition: padding-left 0.3s;
+  }
+  .timeline-item:hover { padding-left: 16px; }
+  .timeline-item:last-child { border-bottom: 1px solid var(--line); }
+  .timeline-item .idx {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--magenta);
+    letter-spacing: 0.1em;
+  }
+  .timeline-item h3 {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .timeline-item h3 .ko { font-family: var(--ko); font-weight: 600;}
+  .timeline-item .meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .timeline-item p {
+    font-family: var(--ko);
+    font-size: 15px;
+    color: var(--ink-dim);
+    line-height: 1.7;
+  }
+  .timeline-item .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .timeline-item .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+  .timeline-item .tag.hot { color: var(--lime); border-color: var(--lime); }
+  .timeline-item .tag.cool { color: var(--cyan); border-color: rgba(0, 240, 255, 0.4); }
+
+  /* ── TEACHING MANIFESTO ──────────────── */
+  .manifesto {
+    background: var(--bg-2);
+    margin: 0;
+    padding: 120px 40px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .manifesto-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+  }
+  .manifesto-bg {
+    position: absolute;
+    top: 50%; right: -100px;
+    transform: translateY(-50%);
+    font-family: var(--ko);
+    font-size: 380px;
+    font-weight: 900;
+    color: rgba(0, 240, 255, 0.03);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    user-select: none;
+    pointer-events: none;
+  }
+  .manifesto h2 {
+    font-family: var(--display);
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .manifesto h2 em { color: var(--magenta); font-style: italic; font-weight: 400;}
+  .principles {
+    display: grid;
+    gap: 32px;
+  }
+  .principle {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 24px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .principle:last-child { border-bottom: 0; padding-bottom: 0; }
+  .principle .num {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    padding-top: 6px;
+  }
+  .principle h4 {
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .principle h4 .ko { font-family: var(--ko); font-weight: 600; }
+  .principle p {
+    font-family: var(--ko);
+    color: var(--ink-dim);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── CONTACT / OUTRO ─────────────────── */
+  .outro {
+    text-align: center;
+    padding: 160px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .outro h2 {
+    font-family: var(--display);
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+  .outro h2 .gradient {
+    background: linear-gradient(135deg, var(--lime), var(--cyan), var(--magenta));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: var(--ko);
+  }
+  .outro p {
+    font-family: var(--ko);
+    color: var(--ink-dim);
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+  }
+  .cta-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .cta {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 18px 36px;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta.primary {
+    background: var(--cyan);
+    color: var(--bg);
+    border-color: var(--cyan);
+  }
+  .cta.primary:hover {
+    background: var(--lime);
+    border-color: var(--lime);
+    box-shadow: 0 0 40px var(--lime);
+  }
+  .cta:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+  }
+
+  /* ── FOOTER ──────────────────────────── */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  footer .blink {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--lime);
+    margin-right: 8px;
+    animation: pulse 1.5s infinite;
+  }
+
+  /* ── RESPONSIVE ──────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    nav ul { display: none; }
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 120px 20px 40px;
+    }
+    .hero-right {
+      max-width: 360px;
+      margin: 0 auto;
+      justify-self: center;
+    }
+    section { padding: 80px 20px; }
+    .stats { grid-template-columns: 1fr 1fr; padding: 24px 20px; gap: 24px;}
+    .stat .num { font-size: 36px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .id-card { position: static; }
+    .timeline-item {
+      grid-template-columns: 40px 1fr;
+      gap: 16px;
+    }
+    .timeline-item .desc-col { grid-column: 1 / -1; padding-left: 56px; }
+    .manifesto { padding: 80px 20px; }
+    .manifesto-inner { grid-template-columns: 1fr; gap: 40px;}
+    .outro { padding: 80px 20px; }
+    footer { flex-direction: column; gap: 12px; padding: 24px 20px; text-align: center;}
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="noise"></div>
+
+<nav>
+  <div class="logo">KIM.JINHYUK / EDU.SYS.v2026</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#teach">Teach</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="badge">
+        <span class="dot"></span>
+        Currently building things that probably shouldn't work
+      </div>
+      <h1>
+        <span class="ko">김진혁</span>
+        <span class="en">teacher who <em>ships</em>.</span>
+      </h1>
+      <p class="hero-tag">
+        <span>// </span>고등학교 정보·AI 교사이자, 교실 뒤에서<br>
+        휴머노이드 로봇·자체 LLM·손글씨 한글 폰트를<br>
+        만드는 <span>full-stack educator</span>.
+      </p>
+      <div class="hero-meta">
+        <div>Based in<span>Seoul, KR</span></div>
+        <div>Role<span>정보·AI 교사</span></div>
+        <div>Mode<span>Always shipping</span></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="glyph-stage">
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+        <div class="big-glyph" id="bigGlyph">혁</div>
+        <div class="glyph-label">자체 손글씨 한글 폰트 <b>/ 11,172 글리프</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="num"><em>11,172</em></div>
+      <div class="label">Korean Glyphs</div>
+      <div class="sub">내 손글씨로 만든 폰트</div>
+    </div>
+    <div class="stat">
+      <div class="num">~20</div>
+      <div class="label">Live LLM Users</div>
+      <div class="sub">동양고 Multi LLM 서비스</div>
+    </div>
+    <div class="stat">
+      <div class="num">9/12</div>
+      <div class="label">Robot Phases</div>
+      <div class="sub">휴머노이드 커리큘럼 진행률</div>
+    </div>
+    <div class="stat">
+      <div class="num">15</div>
+      <div class="label">Researchers</div>
+      <div class="sub">강서양천 로봇·물리 AI 연구회</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="eyebrow">01 — Who</div>
+    <h2 class="section-title">교실은 곧 <em>실험실</em>입니다.</h2>
+
+    <div class="about-grid">
+      <div class="id-card">
+        <div class="id-header">
+          <span>ID.CARD</span>
+          <span>● ACTIVE</span>
+        </div>
+        <div class="id-row">
+          <div class="k">Name</div>
+          <div class="v">김진혁 <span class="accent">/ 金鎭赫</span></div>
+        </div>
+        <div class="id-row">
+          <div class="k">School</div>
+          <div class="v">동양고등학교</div>
+        </div>
+        <div class="id-row">
+          <div class="k">Teaches</div>
+          <div class="v">Python · CNN · AI 미래사회</div>
+        </div>
+        <div class="id-row">
+          <div class="k">Leads</div>
+          <div class="v">강서·양천 로봇·물리 AI 연구회</div>
+        </div>
+        <div class="id-row">
+          <div class="k">Stack</div>
+          <div class="v mono">PY · TS · ESP32 · NAS</div>
+        </div>
+        <div class="id-row">
+          <div class="k">Status</div>
+          <div class="v mono"><span class="accent">→</span> shipping</div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <p>
+          저는 <strong>가르치는 사람이자 만드는 사람</strong>입니다.
+          교사용 슬라이드를 만들다가, 어느 순간 <mark>Next.js로 학교 LLM 서비스</mark>를 띄우고,
+          그러다가 또 ESP32를 납땜하고 있는, 그런 사람입니다.
+        </p>
+        <p>
+          "이걸 학생들이 직접 만들 수 있을까?" — 모든 프로젝트의 시작은 이 질문에서 출발합니다.
+          MediaPipe 포즈 추정으로 스쿼트를 카운트하든, MicroPython으로 휴머노이드를 걷게 하든,
+          RAG로 대학 입시 자료를 정리하든, 결국엔 <strong>학생 손에 닿는 결과물</strong>로 끝나야 합니다.
+        </p>
+        <p>
+          기술은 화려해야 하지만, 교실은 정직해야 합니다.
+          <mark>풀스택으로 만들고, 단계별로 가르치고, 끝까지 배포합니다.</mark>
+          그게 제가 하는 일입니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="eyebrow">02 — How</div>
+    <h2 class="section-title">손에 익은 <em>도구들</em>.</h2>
+
+    <div class="stack-grid">
+      <div class="stack-cell featured">
+        <div class="cat">CORE LANG</div>
+        <div class="name">Python</div>
+      </div>
+      <div class="stack-cell">
+        <div class="cat">VISION</div>
+        <div class="name">OpenCV</div>
+      </div>
+      <div class="stack-cell featured">
+        <div class="cat">POSE / HAND</div>
+        <div class="name">MediaPipe</div>
+      </div>
+      <div class="stack-cell">
+        <div class="cat">DEEP LEARNING</div>
+        <div class="name">TensorFlow</div>
+      </div>
+      <div class="stack-cell">
+        <div class="cat">DL FRAMEWORK</div>
+        <div class="name">PyTorch</div>
+      </div>
+      <div class="stack-cell featured">
+        <div class="cat">FRONTEND</div>
+        <div class="name">Next.js 14</div>
+      </div>
+      <div class="stack-cell">
+        <div class="cat">BACKEND</div>
+        <div class="name">Django</div>
+      </div>
+      <div class="stack-cell">
+        <div class="cat">DATA APP</div>
+        <div class="name">Streamlit</div>
+      </div>
+      <div class="stack-cell featured">
+        <div class="cat">MICRO</div>
+        <div class="name">ESP32</div>
+      </div>
+      <div class="stack-cell">
+        <div class="cat">FIRMWARE</div>
+        <div class="name">MicroPython</div>
+      </div>
+      <div class="stack-cell">
+        <div class="cat">IOT</div>
+        <div class="name">MQTT</div>
+      </div>
+      <div class="stack-cell">
+        <div class="cat">HOME LAB</div>
+        <div class="name">Synology NAS</div>
+      </div>
+      <div class="stack-cell featured">
+        <div class="cat">RETRIEVAL</div>
+        <div class="name">RAG / FAISS</div>
+      </div>
+      <div class="stack-cell">
+        <div class="cat">LLM</div>
+        <div class="name">Claude · GPT · Gemini</div>
+      </div>
+      <div class="stack-cell">
+        <div class="cat">GPU</div>
+        <div class="name">Vessl AI</div>
+      </div>
+      <div class="stack-cell">
+        <div class="cat">FONT GEN</div>
+        <div class="name">MX-Font</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE / WORK -->
+  <section id="work">
+    <div class="eyebrow">03 — What</div>
+    <h2 class="section-title">최근에 <em>만든 것들</em>.</h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="idx">→ 01</div>
+        <div>
+          <div class="meta">2026 · Personal Type Project</div>
+          <h3><span class="ko">손글씨 → 한글 폰트 11,172자</span></h3>
+        </div>
+        <div class="desc-col">
+          <p>MX-Font를 Vessl AI에서 돌려 내 손글씨 샘플로 한국어 음절 전체를 생성. TTF로 빌드해 한컴오피스에 설치 완료. 다음 버전은 글씨 더 잘 써서 학생 특강으로 재현 예정.</p>
+          <div class="tags">
+            <span class="tag hot">SHIPPED</span>
+            <span class="tag">MX-Font</span>
+            <span class="tag">Vessl AI</span>
+            <span class="tag">TTF</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="idx">→ 02</div>
+        <div>
+          <div class="meta">2026 · Production Web Service</div>
+          <h3><span class="ko">동양고 Multi LLM</span></h3>
+        </div>
+        <div class="desc-col">
+          <p>학교 사용자 ~20명이 Claude·ChatGPT·Gemini를 동시에 조회할 수 있는 Next.js 14 서비스. 스트리밍·PPT 내보내기·이미지 생성·웹 검색·관리자 패널을 갖춰 NAS에 배포.</p>
+          <div class="tags">
+            <span class="tag hot">IN PROD</span>
+            <span class="tag">Next.js 14</span>
+            <span class="tag cool">Self-hosted</span>
+            <span class="tag">Multi-LLM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="idx">→ 03</div>
+        <div>
+          <div class="meta">2026 · Curriculum / Hardware</div>
+          <h3><span class="ko">휴머노이드 로봇 커리큘럼</span></h3>
+        </div>
+        <div class="desc-col">
+          <p>1~9단계 완료, 10~12단계 진행 중. 레이저 컷용 SVG/DXF, MicroPython 펌웨어, IK 모듈, 비전 파이프라인, 23쪽 워크북, 47줄 BOM까지. 연구회 15명이 함께.</p>
+          <div class="tags">
+            <span class="tag">MicroPython</span>
+            <span class="tag">IK</span>
+            <span class="tag">Laser-cut</span>
+            <span class="tag cool">15 researchers</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="idx">→ 04</div>
+        <div>
+          <div class="meta">2026 · Data + RAG</div>
+          <h3><span class="ko">대학 입시 RAG 서비스</span></h3>
+        </div>
+        <div class="desc-col">
+          <p>2027학년도 수시모집 ~200개 대학 대상. adiga.kr 스크래핑으로 수시 6.2만 행 / 정시 1.8만 행 확보. Pydantic v2 스키마(영문 클래스명·한글 필드명) 기반 파이프라인.</p>
+          <div class="tags">
+            <span class="tag">RAG</span>
+            <span class="tag">Pydantic v2</span>
+            <span class="tag">80K rows</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="idx">→ 05</div>
+        <div>
+          <div class="meta">2025 · Computer Vision Lecture</div>
+          <h3><span class="ko">AI 스쿼트 왕</span> · 시즌 2</h3>
+        </div>
+        <div class="desc-col">
+          <p>MediaPipe 포즈 추정으로 운동 자세를 채점하는 특강. 시즌 2 "AI 운동왕"은 전체 PPT 덱과 다섯 개의 실습 파이썬 파일까지 풀패키지로 설계.</p>
+          <div class="tags">
+            <span class="tag">MediaPipe</span>
+            <span class="tag">Pose</span>
+            <span class="tag cool">특강</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="idx">→ 06</div>
+        <div>
+          <div class="meta">2025 · Edu Chatbot</div>
+          <h3><span class="ko">교육청 AI 학교 RAG 챗봇</span></h3>
+        </div>
+        <div class="desc-col">
+          <p>서울시교육청 AI 중점학교 프로그램용 Streamlit RAG 챗봇. FAISS + GPT-4o-mini + ConversationalRetrievalChain. 고등학생용 RAG 수학 21장 PPT도 같이.</p>
+          <div class="tags">
+            <span class="tag">Streamlit</span>
+            <span class="tag">FAISS</span>
+            <span class="tag">LangChain</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="teach">
+  <div class="manifesto-bg">教</div>
+  <div class="manifesto-inner">
+    <div>
+      <div class="eyebrow">04 — Why</div>
+      <h2>가르치는 방식, <em>네 가지 원칙</em>.</h2>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <div class="num">01</div>
+        <div>
+          <h4><span class="ko">먼저 만든다.</span></h4>
+          <p>학생에게 시킬 것을 먼저 끝까지 만들어 봅니다. 막히는 지점을 알아야 가르칠 수 있고, 작동하는 것을 봐야 학생도 따라옵니다.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="num">02</div>
+        <div>
+          <h4><span class="ko">단계별로 쌓는다.</span></h4>
+          <p>한 번에 전체를 던지지 않습니다. 각 단계가 작동하는 것을 확인하고 다음으로 넘어갑니다. 휴머노이드 12단계도 그렇게 만들었습니다.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="num">03</div>
+        <div>
+          <h4><span class="ko">결과물이 손에 잡혀야 한다.</span></h4>
+          <p>슬라이드만 보고 끝나는 수업은 안 합니다. 폰트, 챗봇, 로봇, 웹 서비스 — 학생이 다운로드받거나 만질 수 있는 것을 만듭니다.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="num">04</div>
+        <div>
+          <h4><span class="ko">교실 너머까지 배포한다.</span></h4>
+          <p>좋은 수업은 다른 학교, 다른 교사에게도 전해져야 합니다. 연구회, 특강, 학회 발표 — 만든 것을 끊임없이 풀어 놓습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTRO -->
+<section class="outro" id="contact">
+  <div class="eyebrow" style="justify-content:center;">05 — Next</div>
+  <h2>
+    <span class="gradient">함께 만들까요?</span>
+  </h2>
+  <p>
+    교사 워크숍, 학생 특강, EdTech 협업, 연구회 교류 — 무엇이든 좋습니다.<br>
+    만드는 것을 좋아하는 사람이라면 더 좋습니다.
+  </p>
+  <div class="cta-row">
+    <a href="#" class="cta primary">Get in touch →</a>
+    <a href="#" class="cta">View Projects</a>
+  </div>
+</section>
+
+<footer>
+  <div><span class="blink"></span>SYSTEM ONLINE · BUILT WITH CARE</div>
+  <div>© 2026 KIM JINHYUK · 동양고등학교</div>
+</footer>
+
+<script>
+  // ── Cursor glow ──
+  const glow = document.getElementById('cursorGlow');
+  let mx = window.innerWidth/2, my = window.innerHeight/2;
+  let cx = mx, cy = my;
+  window.addEventListener('mousemove', (e) => {
+    mx = e.clientX; my = e.clientY;
+  });
+  function animateGlow() {
+    cx += (mx - cx) * 0.1;
+    cy += (my - cy) * 0.1;
+    glow.style.left = cx + 'px';
+    glow.style.top = cy + 'px';
+    requestAnimationFrame(animateGlow);
+  }
+  animateGlow();
+
+  // Hide cursor glow on touch devices
+  if ('ontouchstart' in window) glow.style.display = 'none';
+
+  // ── Big glyph cycle ──
+  const glyphs = ['혁', '진', '김', '韓', '코', '드', '글', '字'];
+  const bigGlyph = document.getElementById('bigGlyph');
+  let gi = 0;
+  setInterval(() => {
+    bigGlyph.style.opacity = 0;
+    setTimeout(() => {
+      gi = (gi + 1) % glyphs.length;
+      bigGlyph.textContent = glyphs[gi];
+      bigGlyph.style.opacity = 1;
+    }, 400);
+  }, 2500);
+
+  // ── Floating glyphs in hero stage ──
+  const stage = document.querySelector('.glyph-stage');
+  const floatGlyphs = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅏ', 'ㅓ', 'ㅗ', 'ㅜ', '가', '나', '다', '라'];
+  function spawnFloater() {
+    const el = document.createElement('div');
+    el.className = 'floating-glyph';
+    el.textContent = floatGlyphs[Math.floor(Math.random() * floatGlyphs.length)];
+    el.style.left = (10 + Math.random() * 80) + '%';
+    el.style.bottom = '10%';
+    el.style.fontSize = (14 + Math.random() * 22) + 'px';
+    el.style.color = Math.random() > 0.5 ? 'var(--cyan)' : 'var(--magenta)';
+    el.style.animationDuration = (4 + Math.random() * 4) + 's';
+    stage.appendChild(el);
+    setTimeout(() => el.remove(), 8000);
+  }
+  setInterval(spawnFloater, 600);
+
+  // ── Stack cell hover position ──
+  document.querySelectorAll('.stack-cell').forEach(cell => {
+    cell.addEventListener('mousemove', (e) => {
+      const r = cell.getBoundingClientRect();
+      cell.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      cell.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+
+  // ── Number count-up on view ──
+  const stats = document.querySelectorAll('.stat .num em, .stat .num');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.dataset.done) {
+        entry.target.dataset.done = '1';
+        const text = entry.target.textContent;
+        const target = parseInt(text.replace(/,/g, '').match(/\d+/)?.[0] || '0', 10);
+        if (target > 0 && !text.includes('/')) {
+          let cur = 0;
+          const step = Math.max(1, Math.floor(target / 60));
+          const t = setInterval(() => {
+            cur += step;
+            if (cur >= target) { cur = target; clearInterval(t); }
+            entry.target.textContent = cur.toLocaleString();
+          }, 20);
+        }
+      }
+    });
+  }, { threshold: 0.5 });
+  stats.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
